@@ -1,0 +1,179 @@
+html
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>LexLatin — Fjalor Juridik Tregjuhësh</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header { background: var(--primary); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.3rem; letter-spacing: 0.3px; }
+    .lang-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .lang-btn:hover { background: rgba(255,255,255,0.25); }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tab { padding: 12px 18px; border: none; background: none; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    .controls { display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .latin-title { font-size: 1.2rem; font-weight: 700; color: var(--primary); font-style: italic; }
+    .badge { background: #eff6ff; color: var(--primary-light); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .sq-text { font-weight: 600; font-size: 1.02rem; margin-bottom: 6px; color: #1e293b; }
+    .en-text { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+    .card-actions { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .btn { padding: 7px 12px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-success { background: var(--success); color: #fff; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .quiz-box { text-align: center; padding: 24px 16px; }
+    .quiz-option { display: block; width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+    .quiz-option:hover { background: #f1f5f9; }
+    .quiz-option.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+    .quiz-option.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .hidden { display: none; }
+    .field-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚖️ LexLatin</h1>
+    <small id="subtitle">Fjalori Juridik Tregjuhësh (Latinisht • Shqip • English)</small>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()" id="langToggle">🌐 English</button>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('dictionary')" id="tabDict">📚 Fjalori</button>
+  <button class="tab" onclick="switchTab('manage')" id="tabManage">➕ Shto / Modifiko</button>
+  <button class="tab" onclick="switchTab('fields')" id="tabFields">🗂️ Fushat e së Drejtës</button>
+  <button class="tab" onclick="switchTab('quiz')" id="tabQuiz">🎯 Kuiz / Testo</button>
+</div>
+
+<div class="container">
+  <!-- TAB 1: FJALORI -->
+  <div id="view-dictionary">
+    <div class="controls">
+      <input type="text" id="searchInput" oninput="renderTerms()" placeholder="Kërko term latin, shqip ose anglisht...">
+      <select id="fieldFilter" onchange="renderTerms()"></select>
+    </div>
+    <div id="termsCount" style="margin-bottom: 10px; font-size: 0.85rem; color: var(--muted);"></div>
+    <div id="termsList"></div>
+  </div>
+
+  <!-- TAB 2: SHTO / MODIFIKO & IMPORT/EKSPORT -->
+  <div id="view-manage" class="hidden">
+    <div class="card">
+      <h3 id="formTitle" style="margin-bottom: 12px;">Shto Term të Ri Latin</h3>
+      <input type="hidden" id="editTermId">
+      <div class="grid-2">
+        <div class="form-group">
+          <label id="lblLatin">Termi në Latinisht *</label>
+          <input type="text" id="inLatin" placeholder="p.sh. Pacta sunt servanda">
+        </div>
+        <div class="form-group">
+          <label id="lblField">Fusha Juridike *</label>
+          <select id="inField"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label id="lblSq">Përkthimi / Kuptimi në Shqip *</label>
+        <input type="text" id="inSq" placeholder="p.sh. Marrëveshjet duhen respektuar">
+      </div>
+      <div class="form-group">
+        <label id="lblEn">Shpjegimi në Anglisht (English Explanation) *</label>
+        <textarea id="inEn" rows="3" placeholder="e.g. Agreements must be kept; a fundamental principle of international and civil law..."></textarea>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary" onclick="saveTerm()" id="btnSaveTerm">💾 Ruaj Termin</button>
+        <button class="btn btn-outline hidden" onclick="resetTermForm()" id="btnCancelEdit">Anulo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="dbTitle" style="margin-bottom: 10px;">Baza e të Dhënave (Shablloni, Eksport & Import)</h3>
+      <div class="toolbar">
+        <button class="btn btn-outline" onclick="downloadTemplateCSV()" id="btnTplCsv">📄 Shkarko Shabllon CSV</button>
+        <button class="btn btn-outline" onclick="downloadTemplateJSON()" id="btnTplJson">📄 Shkarko Shabllon JSON</button>
+        <button class="btn btn-success" onclick="exportCSV()" id="btnExpCsv">⬇️ Eksporto CSV</button>
+        <button class="btn btn-success" onclick="exportJSON()" id="btnExpJson">⬇️ Eksporto JSON</button>
+        <label class="btn btn-primary" style="cursor:pointer;">
+          <span id="btnImp">⬆️ Importo CSV / JSON</span>
+          <input type="file" id="importFile" accept=".csv,.json" onchange="importData(event)" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MENAXHIMI I FUSHAVE -->
+  <div id="view-fields" class="hidden">
+    <div class="card">
+      <h3 id="fieldFormTitle" style="margin-bottom: 12px;">Shto / Modifiko Fushë të së Drejtës</h3>
+      <input type="hidden" id="editFieldId">
+      <div class="grid-2">
+        <div class="form-group">
+          <label id="lblFieldSq">Emri i Fushës (Shqip) *</label>
+          <input type="text" id="inFieldSq" placeholder="p.sh. E Drejtë Diplomatike">
+        </div>
+        <div class="form-group">
+          <label id="lblFieldEn">Field Name (English) *</label>
+          <input type="text" id="inFieldEn" placeholder="e.g. Diplomatic Law">
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary" onclick="saveField()" id="btnSaveField">💾 Ruaj Fushën</button>
+        <button class="btn btn-outline hidden" onclick="resetFieldForm()" id="btnCancelField">Anulo</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="fieldsListTitle" style="margin-bottom: 10px;">Lista e Fushave Aktive</h3>
+      <div id="fieldsList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: KUIZ -->
+  <div id="view-quiz" class="hidden">
+    <div class="card quiz-box">
+      <div id="quizScore" style="font-weight: 600; color: var(--primary); margin-bottom: 12px;"></div>
+      <div id="quizQuestion" class="latin-title" style="font-size: 1.5rem; margin-bottom: 18px;"></div>
+      <div id="quizOptions"></div>
+      <button class="btn btn-primary" onclick="nextQuiz()" id="btnNextQuiz" style="margin-top: 12px;">Pyetja Tjetër ➡️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let uiLang = 'sq';
+
+const defaultFields = [
+  { id: 'pil', sq: 'E Drejtë Ndërkombëtare Publike', en: 'Public International Law' },
+  { id: 'roman', sq: 'E Drejtë Romake', en: 'Roman Law' },
+  { id: 'const', sq: 'E Drejtë Kushtetuese & Administrative', en: 'Constitutional & Administrative Law' },
+  { id: 'civil', sq: 'E Drejtë Civile', en: 'Civil Law' },
+  { id: 'crim', sq: 'E Drejtë Penale & Procedurë', en: 'Criminal Law & Procedure' },
+  { id: 'comm', sq: 'E Drejtë Tregtare & Arbitrazh', en: 'Commercial Law & Arbitration

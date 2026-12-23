@@ -1,0 +1,405 @@
+{ id: 'eu', sq: 'E Drejtë Evropiane (BE)', en: 'European Union Law' },
+{ id: 'labor', sq: 'E Drejtë e Punës', en: 'Labor Law' },
+{ id: 'family', sq: 'E Drejtë Familjare', en: 'Family Law' },
+{ id: 'tax', sq: 'E Drejtë Fiskale', en: 'Tax / Fiscal Law' }
+];
+const defaultTerms = [
+{ id: 1, latin: 'Pacta sunt servanda', fieldId: 'pil', sq: 'Marrëveshjet duhen respektuar', en: 'A fundamental principle of international law stating that every treaty in force is binding upon the parties and must be performed in good faith (Art. 26 VCLT).' },
+{ id: 2, latin: 'Jus cogens', fieldId: 'pil', sq: 'Normë detyruese (imperative)', en: 'A peremptory norm of general international law from which no derogation is permitted, such as the prohibition of genocide or torture (Art. 53 VCLT).' },
+{ id: 3, latin: 'Erga omnes', fieldId: 'pil', sq: 'Ndaj të gjithëve', en: 'Obligations owed by a state towards the international community as a whole, giving every state a legal interest in their protection.' },
+{ id: 4, latin: 'Opinio juris sive necessitatis', fieldId: 'pil', sq: 'Bindja se një praktikë është detyrim ligjor', en: 'The subjective element required to establish customary international law; the belief that a state practice is legally obligatory.' },
+{ id: 5, latin: 'Rebus sic stantibus', fieldId: 'pil', sq: 'Duke mbetur gjërat siç janë', en: 'A doctrine allowing a treaty to become inapplicable due to a fundamental, unforeseen change of circumstances (Art. 62 VCLT).' },
+{ id: 6, latin: 'Uti possidetis juris', fieldId: 'pil', sq: 'Siç e zotëroni sipas ligjit', en: 'A principle providing that newly formed sovereign states retain the internal administrative borders they had before independence.' },
+{ id: 7, latin: 'Persona non grata', fieldId: 'pil', sq: 'Person i padëshiruar', en: 'A diplomatic designation used by a receiving state to declare a foreign diplomat unacceptable and require their recall (Art. 9 VCDR).' },
+{ id: 8, latin: 'Nemo plus iuris ad alium transferre potest quam ipse habet', fieldId: 'roman', sq: 'Askush nuk mund t’i kalojë tjetrit më shumë të drejta se sa ka vetë', en: 'A foundational Roman property law rule establishing that a transferor cannot convey a better title than they actually possess.' },
+{ id: 9, latin: 'Restitutio in integrum', fieldId: 'roman', sq: 'Kthimi në gjendjen e mëparshme', en: 'Restoration of an injured party to the original legal and factual position they would have been in had a wrongful act not occurred.' },
+{ id: 10, latin: 'Condictio indebiti', fieldId: 'roman', sq: 'Kërkesa për kthimin e asaj që është paguar pa detyrim', en: 'A Roman law action for unjust enrichment allowing recovery of money or property paid by mistake when no debt existed.' },
+{ id: 11, latin: 'Culpa in contrahendo', fieldId: 'roman', sq: 'Faji gjatë negocimit të kontratës', en: 'Pre-contractual liability arising when a party breaches the duty of good faith during contract negotiations.' },
+{ id: 12, latin: 'Animus possidendi', fieldId: 'roman', sq: 'Vullneti për ta poseduar sendin si të vetin', en: 'The mental element of possession in Roman law: the intention to hold and control an object as one’s own property.' },
+{ id: 13, latin: 'Nullum crimen, nulla poena sine lege', fieldId: 'crim', sq: 'Nuk ka krim, nuk ka dënim pa ligj', en: 'The principle of legality in criminal law: a person cannot be punished for an act that was not prohibited by law at the time it was committed.' },
+{ id: 14, latin: 'In dubio pro reo', fieldId: 'crim', sq: 'Në rast dyshimi, në favor të të pandehurit', en: 'A criminal procedure principle requiring that any reasonable doubt must be resolved in favor of the defendant.' },
+{ id: 15, latin: 'Audi alteram partem', fieldId: 'const', sq: 'Dëgjo edhe palën tjetër', en: 'A principle of natural justice and administrative due process ensuring no person is judged without a fair hearing.' },
+{ id: 16, latin: 'Ultra vires', fieldId: 'const', sq: 'Jashtë kompetencave ligjore', en: 'Acts conducted by a public authority or corporation beyond the scope of powers granted by law or charter.' },
+{ id: 17, latin: 'Bona fides', fieldId: 'civil', sq: 'Mirëbesimi', en: 'Good faith; sincere intention and fair dealing without intent to deceive or defraud in contractual and civil relations.' },
+{ id: 18, latin: 'Lex mercatoria', fieldId: 'comm', sq: 'E drejta tregtare ndërkombëtare', en: 'The body of transnational commercial principles and customary rules used in international trade and arbitration.' },
+{ id: 19, latin: 'Acquis communautaire', fieldId: 'eu', sq: 'Trashëgimia legjislative e BE-së', en: 'The accumulated body of European Union law, treaties, regulations, and CJEU case law binding on all Member States.' },
+{ id: 20, latin: 'In dubio pro operario', fieldId: 'labor', sq: 'Në rast dyshimi, në favor të punëmarrësit', en: 'A labor law principle stating that when a legal provision is ambiguous, it should be interpreted in favor of the employee.' },
+{ id: 21, latin: 'Mater semper certa est', fieldId: 'family', sq: 'Nëna është gjithmonë e sigurt', en: 'A family law principle establishing that the maternity of a child is legally certain from the fact of giving birth.' },
+{ id: 22, latin: 'Nullum tributum sine lege', fieldId: 'tax', sq: 'Asnjë taksë pa ligj', en: 'The principle of fiscal legality: no tax or public duty may be imposed without an explicit statutory basis.' }
+];
+let fields = JSON.parse(localStorage.getItem('lexlatin_fields')) || defaultFields;
+let terms = JSON.parse(localStorage.getItem('lexlatin_terms')) || defaultTerms;
+function saveStorage() {
+localStorage.setItem('lexlatin_fields', JSON.stringify(fields));
+localStorage.setItem('lexlatin_terms', JSON.stringify(terms));
+}
+const i18n = {
+sq: {
+subtitle: 'Fjalori Juridik Tregjuhësh (Latinisht • Shqip • English)',
+langToggle: '🌐 English',
+tabDict: '📚 Fjalori',
+tabManage: '➕ Shto / Modifiko',
+tabFields: '🗂️ Fushat e së Drejtës',
+tabQuiz: '🎯 Kuiz / Testo',
+searchPh: 'Kërko term latin, shqip ose anglisht...',
+allFields: 'Të gjitha fushat e së drejtës',
+termsFound: 'terma të gjetur',
+listen: '🔊 Dëgjo',
+edit: '✏️ Modifiko',
+del: '🗑️ Fshi',
+addTermTitle: 'Shto Term të Ri Latin',
+editTermTitle: 'Modifiko Termin Latin',
+lblLatin: 'Termi në Latinisht *',
+lblField: 'Fusha Juridike *',
+lblSq: 'Përkthimi / Kuptimi në Shqip *',
+lblEn: 'Shpjegimi në Anglisht (English Explanation) *',
+btnSaveTerm: '💾 Ruaj Termin',
+btnCancel: 'Anulo',
+dbTitle: 'Baza e të Dhënave (Shablloni, Eksport & Import)',
+btnTplCsv: '📄 Shkarko Shabllon CSV',
+btnTplJson: '📄 Shkarko Shabllon JSON',
+btnExpCsv: '⬇️ Eksporto CSV',
+btnExpJson: '⬇️ Eksporto JSON',
+btnImp: '⬆️ Importo CSV / JSON',
+fieldFormTitle: 'Shto / Modifiko Fushë të së Drejtës',
+lblFieldSq: 'Emri i Fushës (Shqip) *',
+lblFieldEn: 'Field Name (English) *',
+btnSaveField: '💾 Ruaj Fushën',
+fieldsListTitle: 'Lista e Fushave Aktive',
+quizPrompt: 'Zgjidhni përkthimin e saktë në shqip për:',
+btnNextQuiz: 'Pyetja Tjetër ➡️',
+scoreLabel: 'Rezultati:',
+confirmDel: 'A jeni i sigurt që dëshironi ta fshini?',
+alertFill: 'Ju lutem plotësoni të gjitha fushat e detyrueshme!',
+alertSaved: 'U ruajt me sukses!',
+alertImported: 'Të dhënat u importuan me sukses!'
+},
+en: {
+subtitle: 'Trilingual Legal Dictionary (Latin • Albanian • English)',
+langToggle: '🌐 Shqip',
+tabDict: '📚 Dictionary',
+tabManage: '➕ Add / Edit',
+tabFields: '🗂️ Legal Fields',
+tabQuiz: '🎯 Quiz',
+searchPh: 'Search Latin, Albanian, or English term...',
+allFields: 'All Legal Fields',
+termsFound: 'terms found',
+listen: '🔊 Listen',
+edit: '✏️ Edit',
+del: '🗑️ Delete',
+addTermTitle: 'Add New Latin Term',
+editTermTitle: 'Edit Latin Term',
+lblLatin: 'Latin Term *',
+lblField: 'Legal Field *',
+lblSq: 'Albanian Translation / Meaning *',
+lblEn: 'English Explanation *',
+btnSaveTerm: '💾 Save Term',
+btnCancel: 'Cancel',
+dbTitle: 'Database (Template, Export & Import)',
+btnTplCsv: '📄 Download CSV Template',
+btnTplJson: '📄 Download JSON Template',
+btnExpCsv: '⬇️ Export CSV',
+btnExpJson: '⬇️ Export JSON',
+btnImp: '⬆️ Import CSV / JSON',
+fieldFormTitle: 'Add / Edit Legal Field',
+lblFieldSq: 'Field Name (Albanian) *',
+lblFieldEn: 'Field Name (English) *',
+btnSaveField: '💾 Save Field',
+fieldsListTitle: 'Active Legal Fields',
+quizPrompt: 'Select the correct meaning for:',
+btnNextQuiz: 'Next Question ➡️',
+scoreLabel: 'Score:',
+confirmDel: 'Are you sure you want to delete this item?',
+alertFill: 'Please fill in all required fields!',
+alertSaved: 'Saved successfully!',
+alertImported: 'Data imported successfully!'
+}
+};
+function toggleLang() {
+uiLang = uiLang === 'sq' ? 'en' : 'sq';
+applyI18n();
+populateFieldSelects();
+renderTerms();
+renderFieldsList();
+}
+function applyI18n() {
+const t = i18n[uiLang];
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('langToggle').textContent = t.langToggle;
+document.getElementById('tabDict').textContent = t.tabDict;
+document.getElementById('tabManage').textContent = t.tabManage;
+document.getElementById('tabFields').textContent = t.tabFields;
+document.getElementById('tabQuiz').textContent = t.tabQuiz;
+document.getElementById('searchInput').placeholder = t.searchPh;
+document.getElementById('formTitle').textContent = document.getElementById('editTermId').value ? t.editTermTitle : t.addTermTitle;
+document.getElementById('lblLatin').textContent = t.lblLatin;
+document.getElementById('lblField').textContent = t.lblField;
+document.getElementById('lblSq').textContent = t.lblSq;
+document.getElementById('lblEn').textContent = t.lblEn;
+document.getElementById('btnSaveTerm').textContent = t.btnSaveTerm;
+document.getElementById('btnCancelEdit').textContent = t.btnCancel;
+document.getElementById('dbTitle').textContent = t.dbTitle;
+document.getElementById('btnTplCsv').textContent = t.btnTplCsv;
+document.getElementById('btnTplJson').textContent = t.btnTplJson;
+document.getElementById('btnExpCsv').textContent = t.btnExpCsv;
+document.getElementById('btnExpJson').textContent = t.btnExpJson;
+document.getElementById('btnImp').textContent = t.btnImp;
+document.getElementById('fieldFormTitle').textContent = t.fieldFormTitle;
+document.getElementById('lblFieldSq').textContent = t.lblFieldSq;
+document.getElementById('lblFieldEn').textContent = t.lblFieldEn;
+document.getElementById('btnSaveField').textContent = t.btnSaveField;
+document.getElementById('btnCancelField').textContent = t.btnCancel;
+document.getElementById('fieldsListTitle').textContent = t.fieldsListTitle;
+document.getElementById('btnNextQuiz').textContent = t.btnNextQuiz;
+}
+function switchTab(tab) {
+['dictionary', 'manage', 'fields', 'quiz'].forEach(v => {
+document.getElementById('view-' + v).classList.add('hidden');
+});
+document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+document.getElementById('view-' + tab).classList.remove('hidden');
+const map = { dictionary: 'tabDict', manage: 'tabManage', fields: 'tabFields', quiz: 'tabQuiz' };
+document.getElementById(map[tab]).classList.add('active');
+if (tab === 'quiz') nextQuiz();
+}
+function getFieldName(fieldId) {
+const f = fields.find(x => x.id === fieldId);
+return f ? (uiLang === 'sq' ? f.sq : f.en) : fieldId;
+}
+function populateFieldSelects() {
+const filter = document.getElementById('fieldFilter');
+const inField = document.getElementById('inField');
+const currentFilter = filter.value;
+filter.innerHTML = <option value="ALL">${i18n[uiLang].allFields}</option>;
+inField.innerHTML = '';
+fields.forEach(f => {
+const label = uiLang === 'sq' ? f.sq : f.en;
+filter.innerHTML += <option value="${f.id}">${label}</option>;
+inField.innerHTML += <option value="${f.id}">${label}</option>;
+});
+if (currentFilter) filter.value = currentFilter;
+}
+function renderTerms() {
+const q = document.getElementById('searchInput').value.toLowerCase().trim();
+const fId = document.getElementById('fieldFilter').value;
+const list = document.getElementById('termsList');
+const filtered = terms.filter(t => {
+const matchField = fId === 'ALL' || t.fieldId === fId;
+const matchQuery = !q || t.latin.toLowerCase().includes(q) || t.sq.toLowerCase().includes(q) || t.en.toLowerCase().includes(q);
+return matchField && matchQuery;
+});
+document.getElementById('termsCount').textContent = ${filtered.length} ${i18n[uiLang].termsFound};
+list.innerHTML = filtered.map(t => <div class="card"> <div class="card-header"> <div class="latin-title">${escapeHtml(t.latin)}</div> <span class="badge">${escapeHtml(getFieldName(t.fieldId))}</span> </div> <div class="sq-text">🇦🇱 ${escapeHtml(t.sq)}</div> <div class="en-text">🇬🇧 ${escapeHtml(t.en)}</div> <div class="card-actions"> <button class="btn btn-outline" onclick="speakLatin('${escapeAttr(t.latin)}')">${i18n[uiLang].listen}</button> <button class="btn btn-outline" onclick="editTerm(${t.id})">${i18n[uiLang].edit}</button> <button class="btn btn-danger" onclick="deleteTerm(${t.id})">${i18n[uiLang].del}</button> </div> </div>).join('');
+}
+function speakLatin(text) {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const u = new SpeechSynthesisUtterance(text);
+u.lang = 'it-IT';
+u.rate = 0.9;
+window.speechSynthesis.speak(u);
+}
+}
+function saveTerm() {
+const id = document.getElementById('editTermId').value;
+const latin = document.getElementById('inLatin').value.trim();
+const fieldId = document.getElementById('inField').value;
+const sq = document.getElementById('inSq').value.trim();
+const en = document.getElementById('inEn').value.trim();
+if (!latin || !fieldId || !sq || !en) return alert(i18n[uiLang].alertFill);
+if (id) {
+const idx = terms.findIndex(x => x.id == id);
+if (idx > -1) terms[idx] = { id: Number(id), latin, fieldId, sq, en };
+} else {
+terms.unshift({ id: Date.now(), latin, fieldId, sq, en });
+}
+saveStorage();
+resetTermForm();
+renderTerms();
+alert(i18n[uiLang].alertSaved);
+switchTab('dictionary');
+}
+function editTerm(id) {
+const t = terms.find(x => x.id === id);
+if (!t) return;
+document.getElementById('editTermId').value = t.id;
+document.getElementById('inLatin').value = t.latin;
+document.getElementById('inField').value = t.fieldId;
+document.getElementById('inSq').value = t.sq;
+document.getElementById('inEn').value = t.en;
+document.getElementById('formTitle').textContent = i18n[uiLang].editTermTitle;
+document.getElementById('btnCancelEdit').classList.remove('hidden');
+switchTab('manage');
+}
+function deleteTerm(id) {
+if (!confirm(i18n[uiLang].confirmDel)) return;
+terms = terms.filter(x => x.id !== id);
+saveStorage();
+renderTerms();
+}
+function resetTermForm() {
+document.getElementById('editTermId').value = '';
+document.getElementById('inLatin').value = '';
+document.getElementById('inSq').value = '';
+document.getElementById('inEn').value = '';
+document.getElementById('formTitle').textContent = i18n[uiLang].addTermTitle;
+document.getElementById('btnCancelEdit').classList.add('hidden');
+}
+function renderFieldsList() {
+const box = document.getElementById('fieldsList');
+box.innerHTML = fields.map(f => <div class="field-row"> <div><strong>${escapeHtml(f.sq)}</strong> / <span style="color:var(--muted)">${escapeHtml(f.en)}</span></div> <div style="display:flex; gap:6px;"> <button class="btn btn-outline" onclick="editField('${f.id}')">✏️</button> <button class="btn btn-danger" onclick="deleteField('${f.id}')">🗑️</button> </div> </div>).join('');
+}
+function saveField() {
+const id = document.getElementById('editFieldId').value;
+const sq = document.getElementById('inFieldSq').value.trim();
+const en = document.getElementById('inFieldEn').value.trim();
+if (!sq || !en) return alert(i18n[uiLang].alertFill);
+if (id) {
+const idx = fields.findIndex(x => x.id === id);
+if (idx > -1) fields[idx] = { id, sq, en };
+} else {
+fields.push({ id: 'f_' + Date.now(), sq, en });
+}
+saveStorage();
+resetFieldForm();
+populateFieldSelects();
+renderFieldsList();
+renderTerms();
+alert(i18n[uiLang].alertSaved);
+}
+function editField(id) {
+const f = fields.find(x => x.id === id);
+if (!f) return;
+document.getElementById('editFieldId').value = f.id;
+document.getElementById('inFieldSq').value = f.sq;
+document.getElementById('inFieldEn').value = f.en;
+document.getElementById('btnCancelField').classList.remove('hidden');
+}
+function deleteField(id) {
+if (!confirm(i18n[uiLang].confirmDel)) return;
+fields = fields.filter(x => x.id !== id);
+saveStorage();
+populateFieldSelects();
+renderFieldsList();
+}
+function resetFieldForm() {
+document.getElementById('editFieldId').value = '';
+document.getElementById('inFieldSq').value = '';
+document.getElementById('inFieldEn').value = '';
+document.getElementById('btnCancelField').classList.add('hidden');
+}
+// SHABLONI, EKSPORTI DHE IMPORTI
+function triggerDownload(content, filename, type) {
+const blob = new Blob([content], { type });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = filename;
+a.click();
+}
+function downloadTemplateCSV() {
+const csv = 'latin,fieldId,sq,en\n"Pacta sunt servanda","pil","Marrëveshjet duhen respektuar","Agreements must be kept (Art. 26 VCLT)."';
+triggerDownload('\uFEFF' + csv, 'lexlatin_template.csv', 'text/csv;charset=utf-8;');
+}
+function downloadTemplateJSON() {
+const tpl = [{ latin: 'Pacta sunt servanda', fieldId: 'pil', sq: 'Marrëveshjet duhen respektuar', en: 'Agreements must be kept (Art. 26 VCLT).' }];
+triggerDownload(JSON.stringify(tpl, null, 2), 'lexlatin_template.json', 'application/json');
+}
+function exportCSV() {
+const rows = [['latin', 'fieldId', 'sq', 'en']];
+terms.forEach(t => rows.push([t.latin, t.fieldId, t.sq, t.en].map(v => "${String(v).replace(/"/g, '""')}")));
+triggerDownload('\uFEFF' + rows.map(r => r.join(',')).join('\n'), 'lexlatin_database.csv', 'text/csv;charset=utf-8;');
+}
+function exportJSON() {
+triggerDownload(JSON.stringify({ fields, terms }, null, 2), 'lexlatin_database.json', 'application/json');
+}
+function importData(e) {
+const file = e.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(evt) {
+const text = evt.target.result;
+if (file.name.endsWith('.json')) {
+const parsed = JSON.parse(text);
+if (Array.isArray(parsed)) {
+parsed.forEach(item => terms.unshift({ id: Date.now() + Math.random(), latin: item.latin, fieldId: item.fieldId || 'pil', sq: item.sq, en: item.en }));
+} else if (parsed.terms) {
+if (parsed.fields) fields = parsed.fields;
+terms = parsed.terms;
+}
+} else {
+const lines = text.split(/\r?\n/).filter(l => l.trim());
+for (let i = 1; i < lines.length; i++) {
+const cols = lines[i].match(/(".?"|[^",\s]+)(?=\s,|\s*$)/g);
+if (cols && cols.length >= 4) {
+const clean = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
+terms.unshift({ id: Date.now() + Math.random(), latin: clean[0], fieldId: clean[1] || 'pil', sq: clean[2], en: clean[3] });
+}
+}
+}
+saveStorage();
+populateFieldSelects();
+renderFieldsList();
+renderTerms();
+alert(i18n[uiLang].alertImported);
+};
+reader.readAsText(file);
+}
+// KUIZ
+let score = 0, totalQ = 0;
+function nextQuiz() {
+if (terms.length < 4) return;
+const correct = terms[Math.floor(Math.random() * terms.length)];
+const pool = terms.filter(t => t.id !== correct.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+const options = [correct, ...pool].sort(() => 0.5 - Math.random());
+document.getElementById('quizScore').textContent = ${i18n[uiLang].scoreLabel} ${score} / ${totalQ};
+document.getElementById('quizQuestion').textContent = correct.latin;
+document.getElementById('quizOptions').innerHTML = options.map(opt => <button class="quiz-option" onclick="checkQuiz(this, ${opt.id === correct.id})"> ${escapeHtml(uiLang === 'sq' ? opt.sq : opt.en)} </button>).join('');
+}
+function checkQuiz(btn, isCorrect) {
+const btns = document.querySelectorAll('.quiz-option');
+btns.forEach(b => b.disabled = true);
+totalQ++;
+if (isCorrect) { score++; btn.classList.add('correct'); }
+else { btn.classList.add('wrong'); }
+document.getElementById('quizScore').textContent = ${i18n[uiLang].scoreLabel} ${score} / ${totalQ};
+}
+function escapeHtml(s) {
+return String(s).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>');
+}
+function escapeAttr(s) {
+return String(s).replace(/'/g, "\'");
+}
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+applyI18n();
+populateFieldSelects();
+renderFieldsList();
+renderTerms();
+
+
+
+---
+
+<Header level="###" display="2. Skedari: manifest.json" />
+Ky skedar i tregon telefonit Android emrin dhe pamjen e aplikacionit. Ruajeni me emrin e saktë **`manifest.json`**.
+
+```json
+{
+  "name": "LexLatin — Fjalor Juridik Tregjuhësh",
+  "short_name": "LexLatin",
+  "description": "Fjalor dhe bazë të dhënash për termat juridikë latinë në Latinisht, Shqip dhe Anglisht.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2232/2232688.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
